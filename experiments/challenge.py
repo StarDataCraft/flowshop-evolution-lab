@@ -36,7 +36,7 @@ def attack(sign,seed):
     r=np.random.default_rng(seed); p=gen("uniform",20,5,r)
     def gap(p,o=0): x=mk("a","a",np.ascontiguousarray(p,np.int32)); f=lambda n:np.mean([kernel.run(C[n],x,o+s,k=100)["reported"] for s in range(12)]); a,b=f("evolved-simplified"),f("tuned IG"); return sign*100*(a/b-1)
     g=gap(p); start=g
-    for _ in range(700):
+    for _ in range(500):
         q=p.copy(); 
         for _ in range(int(r.integers(1,4))): q[r.integers(20),r.integers(5)]=r.integers(1,100)
         h=gap(q)

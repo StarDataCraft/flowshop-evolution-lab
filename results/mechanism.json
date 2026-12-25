@@ -1,0 +1,83 @@
+{
+ "random-fixed": {
+  "n": 8,
+  "neutral": 3,
+  "slack": 0,
+  "both": 0
+ },
+ "ga-fixed": {
+  "n": 8,
+  "neutral": 6,
+  "slack": 1,
+  "both": 0
+ },
+ "random-fresh": {
+  "n": 8,
+  "neutral": 7,
+  "slack": 1,
+  "both": 1
+ },
+ "evolve-fresh": {
+  "n": 8,
+  "neutral": 6,
+  "slack": 1,
+  "both": 1
+ },
+ "round2 from published only": {
+  "n": 2,
+  "neutral": 1,
+  "slack": 1,
+  "both": 1
+ },
+ "short:random": {
+  "n": 10,
+  "neutral": 7,
+  "slack": 0,
+  "both": 0
+ },
+ "short:mutation": {
+  "n": 10,
+  "neutral": 7,
+  "slack": 1,
+  "both": 1
+ },
+ "short:ga": {
+  "n": 10,
+  "neutral": 8,
+  "slack": 2,
+  "both": 2
+ },
+ "short:guided": {
+  "n": 10,
+  "neutral": 8,
+  "slack": 2,
+  "both": 2
+ },
+ "short:islands": {
+  "n": 10,
+  "neutral": 8,
+  "slack": 0,
+  "both": 0
+ },
+ "short:mapelites": {
+  "n": 10,
+  "neutral": 6,
+  "slack": 2,
+  "both": 2
+ },
+ "short:nsga": {
+  "n": 10,
+  "neutral": 9,
+  "slack": 1,
+  "both": 1
+ },
+ "random program base rate": {
+  "n": 20000,
+  "both": 167
+ },
+ "replay": {
+  "run": "ga-0",
+  "candidates": 1013,
+  "identical": true
+ }
+}
