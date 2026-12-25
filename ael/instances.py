@@ -30,6 +30,9 @@ def _set(tag,seed,spec):
         for i in range(c):
             rng=np.random.default_rng([seed,len(out)]); out.append(mk(f"{tag}-{k}-{n}x{m}-{i}",g,gen(k,n,m,rng)))
     return out
+def val2():
+    """Round-2 validation: 96 fresh instances, sizes not aligned with any development grid."""
+    return _set("val2",23,[(k,k,n,m,c) for k,c in(("uniform",12),("jobcorr",6),("machcorr",6)) for n,m in[(25,8),(45,12),(60,10),(35,20)]])
 DEV_SIZES=[(20,10),(30,10),(50,10),(20,20),(30,5),(40,15)]
 def dev(): return _set("dev",11,[("uniform","uniform",n,m,2) for n,m in DEV_SIZES]+[("jobcorr","jobcorr",n,m,1) for n,m in DEV_SIZES]+[("machcorr","machcorr",n,m,1) for n,m in DEV_SIZES])
 def dev_big():

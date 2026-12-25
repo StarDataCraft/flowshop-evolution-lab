@@ -1,0 +1,70 @@
+evo-1-a17794ac5d08         dev=-0.0304 val=0.4185 cx=24
+evo-1-34495424e9c4         dev=-0.0369 val=0.4286 cx=23
+evo-1-a39e00ba67a6         dev=-0.0305 val=0.4376 cx=23
+evo-1-d0d908d9ea7c         dev=-0.0527 val=0.4379 cx=25
+evo-1-968f9dde402c         dev=-0.0480 val=0.4384 cx=24
+evo-3-404c72888330         dev=-0.0582 val=0.4398 cx=54
+evo-1-83f5af8fee17         dev=-0.0315 val=0.4401 cx=23
+evo-3-e9dcd2b737ed         dev=-0.0685 val=0.4462 cx=48
+evo-3-1e6a8002dddc         dev=-0.0614 val=0.4477 cx=58
+evo-1-6c347c1ecc17         dev=-0.0255 val=0.4483 cx=23
+evo-3-0dc553eef8f7         dev=-0.0600 val=0.4485 cx=64
+evo-2-4c6eb7df4d4a         dev=-0.0384 val=0.4487 cx=30
+evo-2-ab280de93d32         dev=-0.0402 val=0.4500 cx=26
+evo-3-411d5c581b95         dev=-0.0659 val=0.4511 cx=60
+evo-3-5357214eb446         dev=-0.0691 val=0.4514 cx=52
+evo-2-1804dcfc051a         dev=-0.0476 val=0.4521 cx=25
+tuned-ca4ffb05dd06         dev=0.3341 val=0.4525 cx=23
+evo-3-ba0abe340912         dev=-0.0664 val=0.4526 cx=53
+evo-0-893a64ead953         dev=-0.0182 val=0.4526 cx=27
+evo-1-0ac031e86d98         dev=-0.0357 val=0.4536 cx=25
+evo-3-77cdd2c9c679         dev=-0.0638 val=0.4552 cx=55
+evo-2-ad27dc897a72         dev=-0.0491 val=0.4580 cx=26
+evo-2-d9b9896264f2         dev=-0.0456 val=0.4582 cx=25
+evo-0-4d14fdc26c57         dev=-0.0134 val=0.4608 cx=25
+evo-2-322c65e310ac         dev=-0.0340 val=0.4609 cx=29
+evo-2-1c144cb1658b         dev=-0.0357 val=0.4609 cx=29
+evo-2-8f34869fc2a3         dev=-0.0336 val=0.4613 cx=31
+tuned-5db2051886f5         dev=0.3294 val=0.4631 cx=23
+tuned-78383b080afe         dev=0.3358 val=0.4643 cx=23
+evo-0-5bd8bfc85043         dev=-0.0231 val=0.4651 cx=26
+tuned-211d2d90ff64         dev=0.3307 val=0.4659 cx=23
+evo-0-6defd0db3f9c         dev=-0.0176 val=0.4688 cx=26
+tuned-16aac66596dd         dev=0.3326 val=0.4716 cx=23
+evo-0-24ad82ffb2af         dev=-0.0186 val=0.4720 cx=36
+tuned-9958f2eb6a58         dev=0.3395 val=0.4729 cx=27
+tuned-0ef13db1713e         dev=0.3299 val=0.4755 cx=23
+tuned-4ca8005e4384         dev=0.3288 val=0.4764 cx=23
+evo-0-6a0cbdd8f8a3         dev=-0.0184 val=0.4779 cx=39
+evo-0-8e9ac53037da         dev=-0.0242 val=0.4812 cx=37
+evo-0-178bcb4d1b21         dev=-0.0137 val=0.4821 cx=37
+  drop SORT: -0.0152 cx 24->22
+  LSINS expr->(POSF - SLACK): -0.0061 cx 22->18
+  drop EVAL: +0.0002 cx 18->17
+simplified val 0.4336384659237522
+init:
+  insert pool jobs at best position, tie=SLACK, re-optimise ±2 neighbours
+loop until budget:
+  remove d=2.2449 jobs: at random
+  re-evaluate makespan
+  sort pool by descending MAXP
+  insertion local search, order=random, passes=1, strict, tie=first
+  insert pool jobs at best position, tie=first
+  remove d=max(LNR, 1) jobs: at random
+  insert pool jobs at best position, tie=first, re-optimise ±2 neighbours
+  insertion local search, order=random, passes=until local optimum, accept equal, tie=min((SLACK / SLACK), (POSF - SLACK))
+  record best; keep if not worse or -0.8845 > 0, else revert
+----
+init:
+  insert pool jobs at best position, tie=SLACK, re-optimise ±2 neighbours
+loop until budget:
+  remove d=2.2449 jobs: at random
+  insertion local search, order=random, passes=1, strict, tie=first
+  insert pool jobs at best position, tie=first
+  remove d=max(LNR, 1) jobs: at random
+  insert pool jobs at best position, tie=first, re-optimise ±2 neighbours
+  insertion local search, order=random, passes=until local optimum, accept equal, tie=(POSF - SLACK)
+  record best; keep if not worse or -0.8845 > 0, else revert
+FROZEN 1214120ac28152463430c28947aa8237975092f6df08dfe3744d5d8e65f6b25b 2026-12-25 15:50:37
+champion {'feasible': 300, 'differential': 300, 'determinism': 300, 'scaling': 300, 'brute_ok': 144, 'brute_optimal': 143, 'brute_n': 144, 'trials': 300, 'fail': [], 'ok': True}
+simplified {'feasible': 300, 'differential': 300, 'determinism': 300, 'scaling': 300, 'brute_ok': 144, 'brute_optimal': 143, 'brute_n': 144, 'trials': 300, 'fail': [], 'ok': True}

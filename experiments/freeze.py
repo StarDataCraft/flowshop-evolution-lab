@@ -1,23 +1,23 @@
 """Select finalists on validation, then freeze them (hash + timestamp) BEFORE any hidden instance exists."""
 import json,time,hashlib,numpy as np
 from ael import dsl,verify,kernel
-from ael.discover import Pool
+from ael.discover import StreamPool
 from ael.simplify import simplify
 from ael.evaluate import refs
-from ael.instances import val
+from ael.instances import val2
 from ael.sandbox import pmap
-V=refs(val(),"val"); S=range(24)
+V=refs(val2(),"val2"); S=range(24)
 def onval(p):
     c=kernel.Compiled(p); M=np.zeros((len(S),len(V)))
     for a,s in enumerate(S):
         for i,x in enumerate(V):
             r=kernel.run(c,x,70_000_000+1000*s+i); f,t=verify.check(x,r); assert f is None,f; M[a,i]=100*(t/x["ref"]-1)
     return M.mean(0)
-def simp(p): P=Pool(300); q,b,A=simplify(P,p,log=lambda m:print(m,flush=True)); return dict(prog=q,dev=b,ablation=[{k:v for k,v in a.items() if k!="prog"} for a in A])
+def simp(p): P=StreamPool(300,json.load(open('results/tuned_baseline.json'))['top'][0]['prog']); q,b,A=simplify(P,p,log=lambda m:print(m,flush=True)); return dict(prog=q,dev=b,ablation=[{k:v for k,v in a.items() if k!="prog"} for a in A])
 if __name__=="__main__":
     D=json.load(open("results/discovery.json")); T=json.load(open("results/tuned_baseline.json"))["top"]; C=[]
     for r,d in D.items():
-        for p,f,n in [q for q in d["final"] if q[2]>=12][:6]: C.append(dict(name=f"evo-{r}-{dsl.pid(p)}",kind="evolved",run=r,dev=f,prog=p))
+        for p,f,n in [q for q in d["final"] if q[2]>=12][:8]: C.append(dict(name=f"evo-{r}-{dsl.pid(p)}",kind="evolved",run=r,dev=f,prog=p))
     for t in T: C.append(dict(name="tuned-"+dsl.pid(t["prog"]),kind="tuned",dev=t["dev"],prog=t["prog"],cfg=t["cfg"]))
     vec={}
     def f(k,s,v): assert s=="ok",v; vec[k]=v
