@@ -113,7 +113,7 @@ Against the tuned IG the lead shrank from 0.030 (development) and 0.034 (validat
 | Reproducibility | Replay of one search | All 1,013 candidates identical |
 
 ## Was the rule discovered?
-"Slack rule" means accepting equal-makespan insertion moves and breaking ties towards most slack. SLACK and neutral moves were building blocks I put in the language, and the combination was also in the human tuning grid. About 0.8% of random programs contain it. It appears in 11 of 104 champions from runs not seeded with it, so evolution enriched it about 13-fold but usually missed it. Tie-breaking rules for insertion heuristics are an established topic (Fernandez-Viagas & Framinan 2014; Benavides & Vera 2022). No novelty is claimed.
+"Slack rule" means accepting equal-makespan insertion moves and breaking ties towards most slack. SLACK and neutral moves were building blocks I put in the language, and the combination was also in the human tuning grid. About 0.8% of random programs contain it. It appears in 10 of 78 champions from evolutionary runs not seeded with it, so evolution enriched it about 15-fold but usually missed it. Tie-breaking rules for insertion heuristics are an established topic (Fernandez-Viagas & Framinan 2014; Benavides & Vera 2022). No novelty is claimed.
 
 ## Limits and unmet points
 1. The 2014 and 2022 published tie-breaking variants were not reimplemented. The strongest published competitors are therefore missing.
