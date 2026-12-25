@@ -1,0 +1,50 @@
+192s random-fixed-0 fit=0.379 val=0.461 n=4375
+206s ga-fixed-0 fit=0.304 val=0.556 n=3343
+440s random-fresh-0 fit=0.430 val=0.389 n=3952
+499s evolve-fresh-0 fit=0.355 val=0.404 n=533
+638s random-fixed-1 fit=0.335 val=0.474 n=4485
+691s ga-fixed-1 fit=0.281 val=0.467 n=3316
+860s random-fresh-1 fit=0.434 val=0.440 n=4331
+965s evolve-fresh-1 fit=0.385 val=0.426 n=575
+1051s random-fixed-2 fit=0.403 val=0.519 n=4473
+1224s ga-fixed-2 fit=0.335 val=0.533 n=3292
+1274s random-fresh-2 fit=0.427 val=0.445 n=4165
+1451s random-fixed-3 fit=0.400 val=0.516 n=4488
+1456s evolve-fresh-2 fit=0.373 val=0.404 n=498
+1684s random-fresh-3 fit=0.364 val=0.395 n=4268
+1694s ga-fixed-3 fit=0.296 val=0.452 n=3303
+1894s random-fixed-4 fit=0.416 val=0.464 n=4494
+1942s evolve-fresh-3 fit=0.342 val=0.414 n=612
+JOB ('random-fresh', 4) error Traceback (most recent call last):
+  File "/home/claude/ael/ael/sandbox.py", line 5, in _child
+    try: q.put(("ok",fn(*args,**kw)))
+                     ~~^^^^^^^^^^^^
+  File "/home/claude/ael/experiments/exp_noise.py", line 16, in one
+    else: R=discover(100+seed,B,rid,[],propose="random" if arm=="random-fresh" else "evolve",log=lambda *_:None); R["experiment"]="noise"
+            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/ael/ael/discover.py", line 76, in discover
+    if len(y["b"])<maxb: grow(y,len(y["b"])+1)
+                         ~~~~^^^^^^^^^^^^^^^^^
+  File "/home/claude/ael/ael/discover.py", line 29, in grow
+    while len(x["b"])<to: x["b"].append(P.block(x["c"],len(x["b"])))
+                                        ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/ael/ael/discover.py", line 20, in block
+    if f: raise ValueError(f)
+          ^^^^^^^^^^^^^^^^^^^
+ValueError: MISREPORT
+
+2131s ga-fixed-4 fit=0.200 val=0.406 n=3276
+2222s evolve-fresh-4 fit=0.332 val=0.386 n=472
+2287s random-fixed-5 fit=0.378 val=0.416 n=4472
+2453s ga-fixed-5 fit=0.261 val=0.465 n=3400
+2497s random-fresh-5 fit=0.428 val=0.380 n=3830
+2646s evolve-fresh-5 fit=0.410 val=0.430 n=508
+2672s random-fixed-6 fit=0.398 val=0.446 n=4469
+2877s ga-fixed-6 fit=0.278 val=0.389 n=3329
+2880s random-fresh-6 fit=0.443 val=0.473 n=3837
+3108s random-fixed-7 fit=0.335 val=0.398 n=4383
+3189s evolve-fresh-6 fit=0.331 val=0.370 n=561
+3391s ga-fixed-7 fit=0.339 val=0.551 n=3293
+3428s random-fresh-7 fit=0.424 val=0.421 n=4104
+3620s evolve-fresh-7 fit=0.412 val=0.390 n=746
+ALL DONE

@@ -1,0 +1,830 @@
+{
+ "spent": 73080,
+ "configs": 480,
+ "top": [
+  {
+   "cfg": {
+    "d": 8,
+    "T": 0.2,
+    "partial": 0,
+    "tie": "neg(SLACK)",
+    "neutral": 1
+   },
+   "dev": 0.3287865526370325,
+   "prog": {
+    "init": [
+     [
+      "SORT",
+      [
+       "TOT"
+      ]
+     ],
+     [
+      "INSERT",
+      0,
+      0,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ]
+     ],
+     [
+      "LSINS",
+      0,
+      0,
+      1,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ],
+      null
+     ]
+    ],
+    "loop": [
+     [
+      "REMOVE",
+      0,
+      [
+       "c",
+       8
+      ],
+      null
+     ],
+     [
+      "INSERT",
+      0,
+      0,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ]
+     ],
+     [
+      "LSINS",
+      0,
+      0,
+      1,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ],
+      null
+     ],
+     [
+      "ACCEPT",
+      [
+       "-",
+       [
+        "neg",
+        [
+         "LNR"
+        ]
+       ],
+       [
+        "*",
+        [
+         "DELTA"
+        ],
+        [
+         "c",
+         50.0
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "cfg": {
+    "d": 6,
+    "T": 0.2,
+    "partial": 0,
+    "tie": "neg(SLACK)",
+    "neutral": 1
+   },
+   "dev": 0.3293966029725176,
+   "prog": {
+    "init": [
+     [
+      "SORT",
+      [
+       "TOT"
+      ]
+     ],
+     [
+      "INSERT",
+      0,
+      0,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ]
+     ],
+     [
+      "LSINS",
+      0,
+      0,
+      1,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ],
+      null
+     ]
+    ],
+    "loop": [
+     [
+      "REMOVE",
+      0,
+      [
+       "c",
+       6
+      ],
+      null
+     ],
+     [
+      "INSERT",
+      0,
+      0,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ]
+     ],
+     [
+      "LSINS",
+      0,
+      0,
+      1,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ],
+      null
+     ],
+     [
+      "ACCEPT",
+      [
+       "-",
+       [
+        "neg",
+        [
+         "LNR"
+        ]
+       ],
+       [
+        "*",
+        [
+         "DELTA"
+        ],
+        [
+         "c",
+         50.0
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "cfg": {
+    "d": 8,
+    "T": 0.1,
+    "partial": 0,
+    "tie": "neg(SLACK)",
+    "neutral": 1
+   },
+   "dev": 0.3298688887886652,
+   "prog": {
+    "init": [
+     [
+      "SORT",
+      [
+       "TOT"
+      ]
+     ],
+     [
+      "INSERT",
+      0,
+      0,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ]
+     ],
+     [
+      "LSINS",
+      0,
+      0,
+      1,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ],
+      null
+     ]
+    ],
+    "loop": [
+     [
+      "REMOVE",
+      0,
+      [
+       "c",
+       8
+      ],
+      null
+     ],
+     [
+      "INSERT",
+      0,
+      0,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ]
+     ],
+     [
+      "LSINS",
+      0,
+      0,
+      1,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ],
+      null
+     ],
+     [
+      "ACCEPT",
+      [
+       "-",
+       [
+        "neg",
+        [
+         "LNR"
+        ]
+       ],
+       [
+        "*",
+        [
+         "DELTA"
+        ],
+        [
+         "c",
+         100.0
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "cfg": {
+    "d": 6,
+    "T": 0.1,
+    "partial": 0,
+    "tie": "neg(SLACK)",
+    "neutral": 1
+   },
+   "dev": 0.3306558975700014,
+   "prog": {
+    "init": [
+     [
+      "SORT",
+      [
+       "TOT"
+      ]
+     ],
+     [
+      "INSERT",
+      0,
+      0,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ]
+     ],
+     [
+      "LSINS",
+      0,
+      0,
+      1,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ],
+      null
+     ]
+    ],
+    "loop": [
+     [
+      "REMOVE",
+      0,
+      [
+       "c",
+       6
+      ],
+      null
+     ],
+     [
+      "INSERT",
+      0,
+      0,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ]
+     ],
+     [
+      "LSINS",
+      0,
+      0,
+      1,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ],
+      null
+     ],
+     [
+      "ACCEPT",
+      [
+       "-",
+       [
+        "neg",
+        [
+         "LNR"
+        ]
+       ],
+       [
+        "*",
+        [
+         "DELTA"
+        ],
+        [
+         "c",
+         100.0
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "cfg": {
+    "d": 8,
+    "T": 0.4,
+    "partial": 0,
+    "tie": "neg(SLACK)",
+    "neutral": 1
+   },
+   "dev": 0.332571823169597,
+   "prog": {
+    "init": [
+     [
+      "SORT",
+      [
+       "TOT"
+      ]
+     ],
+     [
+      "INSERT",
+      0,
+      0,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ]
+     ],
+     [
+      "LSINS",
+      0,
+      0,
+      1,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ],
+      null
+     ]
+    ],
+    "loop": [
+     [
+      "REMOVE",
+      0,
+      [
+       "c",
+       8
+      ],
+      null
+     ],
+     [
+      "INSERT",
+      0,
+      0,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ]
+     ],
+     [
+      "LSINS",
+      0,
+      0,
+      1,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ],
+      null
+     ],
+     [
+      "ACCEPT",
+      [
+       "-",
+       [
+        "neg",
+        [
+         "LNR"
+        ]
+       ],
+       [
+        "*",
+        [
+         "DELTA"
+        ],
+        [
+         "c",
+         25.0
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "cfg": {
+    "d": 6,
+    "T": 0.4,
+    "partial": 0,
+    "tie": "neg(SLACK)",
+    "neutral": 1
+   },
+   "dev": 0.33406954197960703,
+   "prog": {
+    "init": [
+     [
+      "SORT",
+      [
+       "TOT"
+      ]
+     ],
+     [
+      "INSERT",
+      0,
+      0,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ]
+     ],
+     [
+      "LSINS",
+      0,
+      0,
+      1,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ],
+      null
+     ]
+    ],
+    "loop": [
+     [
+      "REMOVE",
+      0,
+      [
+       "c",
+       6
+      ],
+      null
+     ],
+     [
+      "INSERT",
+      0,
+      0,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ]
+     ],
+     [
+      "LSINS",
+      0,
+      0,
+      1,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ],
+      null
+     ],
+     [
+      "ACCEPT",
+      [
+       "-",
+       [
+        "neg",
+        [
+         "LNR"
+        ]
+       ],
+       [
+        "*",
+        [
+         "DELTA"
+        ],
+        [
+         "c",
+         25.0
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "cfg": {
+    "d": 6,
+    "T": 1.0,
+    "partial": 0,
+    "tie": "neg(SLACK)",
+    "neutral": 1
+   },
+   "dev": 0.33576111796506436,
+   "prog": {
+    "init": [
+     [
+      "SORT",
+      [
+       "TOT"
+      ]
+     ],
+     [
+      "INSERT",
+      0,
+      0,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ]
+     ],
+     [
+      "LSINS",
+      0,
+      0,
+      1,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ],
+      null
+     ]
+    ],
+    "loop": [
+     [
+      "REMOVE",
+      0,
+      [
+       "c",
+       6
+      ],
+      null
+     ],
+     [
+      "INSERT",
+      0,
+      0,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ]
+     ],
+     [
+      "LSINS",
+      0,
+      0,
+      1,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ],
+      null
+     ],
+     [
+      "ACCEPT",
+      [
+       "-",
+       [
+        "neg",
+        [
+         "LNR"
+        ]
+       ],
+       [
+        "*",
+        [
+         "DELTA"
+        ],
+        [
+         "c",
+         10.0
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "cfg": {
+    "d": 2,
+    "T": 0.4,
+    "partial": 1,
+    "tie": "neg(SLACK)",
+    "neutral": 1
+   },
+   "dev": 0.3394532051274686,
+   "prog": {
+    "init": [
+     [
+      "SORT",
+      [
+       "TOT"
+      ]
+     ],
+     [
+      "INSERT",
+      0,
+      0,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ]
+     ],
+     [
+      "LSINS",
+      0,
+      0,
+      1,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ],
+      null
+     ]
+    ],
+    "loop": [
+     [
+      "REMOVE",
+      0,
+      [
+       "c",
+       2
+      ],
+      null
+     ],
+     [
+      "EVAL"
+     ],
+     [
+      "LSINS",
+      0,
+      0,
+      1,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ],
+      null
+     ],
+     [
+      "INSERT",
+      0,
+      0,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ]
+     ],
+     [
+      "LSINS",
+      0,
+      0,
+      1,
+      [
+       "neg",
+       [
+        "SLACK"
+       ]
+      ],
+      null
+     ],
+     [
+      "ACCEPT",
+      [
+       "-",
+       [
+        "neg",
+        [
+         "LNR"
+        ]
+       ],
+       [
+        "*",
+        [
+         "DELTA"
+        ],
+        [
+         "c",
+         25.0
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+1 {'d': 6, 'T': 1.0, 'partial': 0, 'tie': 'neg(SLACK)', 'neutral': 1} 0.28905053328273345
+3 {'d': 6, 'T': 0.4, 'partial': 0, 'tie': 'neg(SLACK)', 'neutral': 1} 0.32117810792899715
+8 {'d': 6, 'T': 0.2, 'partial': 0, 'tie': 'neg(SLACK)', 'neutral': 1} 0.3178079045558513
+20 {'d': 8, 'T': 0.2, 'partial': 0, 'tie': 'neg(SLACK)', 'neutral': 1} 0.3287865526370325
+{'d': 8, 'T': 0.2, 'partial': 0, 'tie': 'neg(SLACK)', 'neutral': 1} 0.3288
+{'d': 6, 'T': 0.2, 'partial': 0, 'tie': 'neg(SLACK)', 'neutral': 1} 0.3294
+{'d': 8, 'T': 0.1, 'partial': 0, 'tie': 'neg(SLACK)', 'neutral': 1} 0.3299
+{'d': 6, 'T': 0.1, 'partial': 0, 'tie': 'neg(SLACK)', 'neutral': 1} 0.3307
+{'d': 8, 'T': 0.4, 'partial': 0, 'tie': 'neg(SLACK)', 'neutral': 1} 0.3326
+{'d': 6, 'T': 0.4, 'partial': 0, 'tie': 'neg(SLACK)', 'neutral': 1} 0.3341
+{'d': 6, 'T': 1.0, 'partial': 0, 'tie': 'neg(SLACK)', 'neutral': 1} 0.3358
+{'d': 2, 'T': 0.4, 'partial': 1, 'tie': 'neg(SLACK)', 'neutral': 1} 0.3395

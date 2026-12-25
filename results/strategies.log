@@ -1,0 +1,180 @@
+    61s random-0 fit=0.346 dev=0.486793069562816 val=0.5858151093931978 n=1306 rej=367
+    76s mutation-0 fit=0.351 dev=0.5830580997078331 val=0.4804696041257558 n=1022 rej=65
+   134s ga-0 fit=0.327 dev=0.4451273952196004 val=0.4631174826792661 n=1013 rej=55
+   151s guided-0 fit=0.292 dev=0.450620186990968 val=0.45199553484379 n=1232 rej=37
+   217s islands-0 fit=0.281 dev=0.4268193350079798 val=0.41386916923125106 n=1028 rej=70
+   227s mapelites-0 fit=0.328 dev=0.4872887116230062 val=0.4897056567099604 n=1025 rej=68
+   278s nsga-0 fit=0.239 dev=0.34621458512477205 val=0.42932940675343323 n=1039 rej=84
+   283s ga-ungated-0 fit=-100.000 dev=None val=None n=1000 rej=0
+   324s random-1 fit=0.449 dev=0.48120685211142833 val=0.4642378670268461 n=1347 rej=409
+   343s ga-repair-0 fit=0.301 dev=0.49052942423153584 val=0.5239338595300075 n=990 rej=31
+   391s mutation-1 fit=0.273 dev=0.35916053112908486 val=0.38253025040838945 n=1060 rej=105
+   417s ga-1 fit=0.304 dev=0.4096826911501177 val=0.4208047438979494 n=1003 rej=47
+   462s guided-1 fit=0.284 dev=0.4652974027138332 val=0.5455941828385666 n=1534 rej=107
+   482s islands-1 fit=0.302 dev=0.45693781201787553 val=0.39620649756664117 n=1018 rej=63
+JOB ('nsga', 1) error Traceback (most recent call last):
+  File "/home/claude/ael/ael/sandbox.py", line 5, in _child
+    try: q.put(("ok",fn(*args,**kw)))
+                     ~~^^^^^^^^^^^^
+  File "/home/claude/ael/experiments/exp_strategies.py", line 21, in one
+    kw=dict(ARMS[arm]); st=kw.pop("strategy",arm); res=run_search(st,seed,BUDGET,f"{arm}-{seed}",experiment="strategies",**kw); res["strategy"]=arm
+                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/ael/ael/search.py", line 70, in run_search
+    if strategy!="mutation" and r.random()<.4: B=sel(); p,ops=O.crossover(r,A["p"],B["p"])
+                                                              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/claude/ael/ael/operators.py", line 78, in crossover
+    return mutate(r,a)
+  File "/home/claude/ael/ael/operators.py", line 57, in mutate
+    n=r.choices(names,w)[0]; MUTATIONS[n](r,p); used.append(n)
+                             ~~~~~~~~~~~~^^^^^
+  File "/home/claude/ael/ael/operators.py", line 21, in m_param
+    s=r.choice(stmts(p)); k=s[0]; q=rand_stmt(r,2,[k]) if k not in("IF","REPEAT") else None
+  File "/usr/local/lib/python3.13/random.py", line 351, in choice
+    raise IndexError('Cannot choose from an empty sequence')
+IndexError: Cannot choose from an empty sequence
+
+   525s mapelites-1 fit=0.297 dev=0.4213596578277647 val=0.4211805758690854 n=1040 rej=86
+   534s ga-ungated-1 fit=-100.000 dev=None val=None n=1000 rej=0
+   576s random-2 fit=0.483 dev=0.5420461238528045 val=0.537718187085295 n=1372 rej=436
+   588s ga-repair-1 fit=0.337 dev=0.40804753775699515 val=0.4217956956770581 n=1025 rej=68
+   668s mutation-2 fit=0.339 dev=0.4756248135737515 val=0.5050445227189183 n=1099 rej=145
+   675s ga-2 fit=0.268 dev=0.42648643056929725 val=0.46806609515841135 n=1037 rej=80
+   725s islands-2 fit=0.296 dev=0.33533911858789917 val=0.40739679529276007 n=1026 rej=69
+   727s guided-2 fit=0.619 dev=0.7247412522304136 val=0.7559093696625729 n=1233 rej=53
+   796s nsga-2 fit=0.535 dev=0.7633767116579313 val=0.858213778928608 n=1026 rej=69
+   802s mapelites-2 fit=0.305 dev=0.45712281368268814 val=0.5059256041683059 n=1039 rej=85
+   836s ga-ungated-2 fit=-100.000 dev=None val=None n=1000 rej=0
+   853s ga-repair-2 fit=0.374 dev=0.6399878222024902 val=0.5304315193293254 n=1038 rej=86
+   888s random-3 fit=0.476 dev=0.4549190660548031 val=0.4655884306095533 n=1347 rej=408
+   920s mutation-3 fit=0.245 dev=0.3943840669345275 val=0.3517972259592181 n=1034 rej=78
+   938s ga-3 fit=0.473 dev=0.7280129258469739 val=0.7088635527773272 n=982 rej=24
+   989s guided-3 fit=0.318 dev=0.44040360893833214 val=0.49088919817409044 n=1362 rej=96
+  1013s islands-3 fit=0.482 dev=0.6275112634437434 val=0.5822003376775738 n=1014 rej=58
+  1052s mapelites-3 fit=0.327 dev=0.4256509169312426 val=0.42582853965756207 n=1044 rej=89
+  1071s nsga-3 fit=0.545 dev=0.7015390535656639 val=0.6609616730600409 n=1009 rej=54
+  1088s ga-ungated-3 fit=-100.000 dev=None val=None n=1000 rej=0
+  1133s ga-repair-3 fit=0.254 dev=0.4273957401446942 val=0.36056670334709856 n=1028 rej=71
+  1134s random-4 fit=0.459 dev=0.5810163266325358 val=0.5862665092238967 n=1358 rej=419
+  1187s mutation-4 fit=0.238 dev=0.4514072178149568 val=0.41082421271064457 n=1073 rej=119
+  1197s ga-4 fit=0.327 dev=0.4054465470847968 val=0.4717758371370292 n=1017 rej=59
+  1254s islands-4 fit=0.349 dev=0.5404341491134036 val=0.5597578601400736 n=1081 rej=126
+  1255s guided-4 fit=0.289 dev=0.4414030121557448 val=0.43780736977667245 n=1301 rej=77
+JOB ('nsga', 4) error Traceback (most recent call last):
+  File "/home/claude/ael/ael/sandbox.py", line 5, in _child
+    try: q.put(("ok",fn(*args,**kw)))
+                     ~~^^^^^^^^^^^^
+  File "/home/claude/ael/experiments/exp_strategies.py", line 21, in one
+    kw=dict(ARMS[arm]); st=kw.pop("strategy",arm); res=run_search(st,seed,BUDGET,f"{arm}-{seed}",experiment="strategies",**kw); res["strategy"]=arm
+                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/ael/ael/search.py", line 71, in run_search
+    else: p,ops=O.mutate(r,A["p"],w if strategy=="guided" else None)
+                ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/ael/ael/operators.py", line 57, in mutate
+    n=r.choices(names,w)[0]; MUTATIONS[n](r,p); used.append(n)
+                             ~~~~~~~~~~~~^^^^^
+  File "/home/claude/ael/ael/operators.py", line 21, in m_param
+    s=r.choice(stmts(p)); k=s[0]; q=rand_stmt(r,2,[k]) if k not in("IF","REPEAT") else None
+  File "/usr/local/lib/python3.13/random.py", line 351, in choice
+    raise IndexError('Cannot choose from an empty sequence')
+IndexError: Cannot choose from an empty sequence
+
+  1309s mapelites-4 fit=0.326 dev=0.47524846180064034 val=0.5238251755673295 n=1015 rej=57
+  1328s ga-ungated-4 fit=-100.000 dev=None val=None n=1000 rej=0
+  1368s ga-repair-4 fit=0.425 dev=0.5848498148905751 val=0.5887639698657696 n=1046 rej=89
+  1369s random-5 fit=0.448 dev=0.48012742074332265 val=0.4835691940225229 n=1355 rej=418
+  1450s ga-5 fit=0.300 dev=0.4762403671091208 val=0.4534812073516779 n=1023 rej=66
+  1454s mutation-5 fit=0.272 dev=0.4386115216927225 val=0.4923958601956974 n=1086 rej=139
+  1505s guided-5 fit=0.250 dev=0.44376934758262854 val=0.42798319245916033 n=1334 rej=97
+  1522s islands-5 fit=0.320 dev=0.4958582292522132 val=0.4134999120744404 n=1012 rej=54
+  1565s mapelites-5 fit=0.329 dev=0.4326454586919731 val=0.4260924381865805 n=1009 rej=53
+  1582s nsga-5 fit=0.325 dev=0.4448660299288823 val=0.44842444847633545 n=1040 rej=85
+  1603s ga-ungated-5 fit=-100.000 dev=None val=None n=1000 rej=0
+  1665s ga-repair-5 fit=0.269 dev=0.5133000519025269 val=0.46698924857616897 n=1008 rej=50
+  1668s random-6 fit=0.482 dev=0.4478114769404871 val=0.4967049246754731 n=1359 rej=419
+  1724s ga-6 fit=0.398 dev=0.550524516973277 val=0.5242140716851654 n=988 rej=29
+  1739s mutation-6 fit=0.239 dev=0.44123840325448094 val=0.40700190593990004 n=1045 rej=89
+  1807s guided-6 fit=0.523 dev=0.7850938571233815 val=0.6872813742806445 n=1012 rej=31
+  1813s islands-6 fit=0.525 dev=0.683152613026141 val=0.6516669080786346 n=994 rej=36
+  1864s nsga-6 fit=0.516 dev=0.7785526515898552 val=0.7545605006218525 n=999 rej=42
+  1874s mapelites-6 fit=0.344 dev=0.4516876486434794 val=0.5266381310590628 n=1034 rej=79
+  1937s ga-ungated-6 fit=-100.000 dev=None val=None n=1000 rej=0
+  1947s ga-repair-6 fit=0.304 dev=0.4494434805697774 val=0.5152043938311884 n=993 rej=35
+  1991s random-7 fit=0.327 dev=0.4309569662121329 val=0.4591413844633393 n=1372 rej=433
+  2024s mutation-7 fit=0.377 dev=0.47623153305514876 val=0.5402729590275624 n=1013 rej=55
+  2057s ga-7 fit=0.216 dev=0.3875441341887383 val=0.3636488916827294 n=1038 rej=82
+  2077s guided-7 fit=0.537 dev=0.7562359491000686 val=0.7338194382872628 n=1150 rej=20
+  2121s islands-7 fit=0.353 dev=0.5257849062597687 val=0.6019878489333392 n=1010 rej=52
+  2126s mapelites-7 fit=0.299 dev=0.3704944350825558 val=0.421326834131481 n=1075 rej=123
+  2165s nsga-7 fit=0.226 dev=0.45269072830208196 val=0.388148128906452 n=1026 rej=69
+  2170s ga-ungated-7 fit=-100.000 dev=None val=None n=1000 rej=0
+  2211s random-8 fit=0.433 dev=0.43729079836901513 val=0.4230900914658194 n=1385 rej=447
+  2217s ga-repair-7 fit=0.371 dev=0.4941647771289109 val=0.4893926706014513 n=1040 rej=83
+  2275s mutation-8 fit=0.288 dev=0.33808325037536474 val=0.4568543263984943 n=1050 rej=93
+  2288s ga-8 fit=0.291 dev=0.41428799827299967 val=0.4371130041717124 n=1001 rej=42
+  2327s guided-8 fit=0.222 dev=0.3619567044976741 val=0.3735500748272478 n=1362 rej=111
+  2339s islands-8 fit=0.320 dev=0.46164530445572316 val=0.47637914339372167 n=1015 rej=58
+JOB ('nsga', 8) error Traceback (most recent call last):
+  File "/home/claude/ael/ael/sandbox.py", line 5, in _child
+    try: q.put(("ok",fn(*args,**kw)))
+                     ~~^^^^^^^^^^^^
+  File "/home/claude/ael/experiments/exp_strategies.py", line 21, in one
+    kw=dict(ARMS[arm]); st=kw.pop("strategy",arm); res=run_search(st,seed,BUDGET,f"{arm}-{seed}",experiment="strategies",**kw); res["strategy"]=arm
+                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/ael/ael/search.py", line 71, in run_search
+    else: p,ops=O.mutate(r,A["p"],w if strategy=="guided" else None)
+                ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/ael/ael/operators.py", line 57, in mutate
+    n=r.choices(names,w)[0]; MUTATIONS[n](r,p); used.append(n)
+                             ~~~~~~~~~~~~^^^^^
+  File "/home/claude/ael/ael/operators.py", line 21, in m_param
+    s=r.choice(stmts(p)); k=s[0]; q=rand_stmt(r,2,[k]) if k not in("IF","REPEAT") else None
+  File "/usr/local/lib/python3.13/random.py", line 351, in choice
+    raise IndexError('Cannot choose from an empty sequence')
+IndexError: Cannot choose from an empty sequence
+
+  2378s mapelites-8 fit=0.299 dev=0.40564211354122887 val=0.44182907197270194 n=1023 rej=66
+  2406s ga-ungated-8 fit=-100.000 dev=None val=None n=1000 rej=0
+  2433s ga-repair-8 fit=0.312 dev=0.4630812297226388 val=0.5024806598489587 n=1015 rej=58
+  2451s random-9 fit=0.513 dev=0.5677220618465497 val=0.5402118765116096 n=1345 rej=405
+  2516s mutation-9 fit=0.350 dev=0.5064773738747613 val=0.5509275649549012 n=1056 rej=100
+  2531s ga-9 fit=0.336 dev=0.5368833096758093 val=0.5061936995205465 n=995 rej=38
+  2596s guided-9 fit=0.288 dev=0.45012199165477823 val=0.47123965047880584 n=1245 rej=81
+  2613s islands-9 fit=0.269 dev=0.39316141995925974 val=0.40822958543179044 n=1030 rej=73
+JOB ('nsga', 9) error Traceback (most recent call last):
+  File "/home/claude/ael/ael/sandbox.py", line 5, in _child
+    try: q.put(("ok",fn(*args,**kw)))
+                     ~~^^^^^^^^^^^^
+  File "/home/claude/ael/experiments/exp_strategies.py", line 21, in one
+    kw=dict(ARMS[arm]); st=kw.pop("strategy",arm); res=run_search(st,seed,BUDGET,f"{arm}-{seed}",experiment="strategies",**kw); res["strategy"]=arm
+                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/ael/ael/search.py", line 71, in run_search
+    else: p,ops=O.mutate(r,A["p"],w if strategy=="guided" else None)
+                ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/ael/ael/operators.py", line 57, in mutate
+    n=r.choices(names,w)[0]; MUTATIONS[n](r,p); used.append(n)
+                             ~~~~~~~~~~~~^^^^^
+  File "/home/claude/ael/ael/operators.py", line 21, in m_param
+    s=r.choice(stmts(p)); k=s[0]; q=rand_stmt(r,2,[k]) if k not in("IF","REPEAT") else None
+  File "/usr/local/lib/python3.13/random.py", line 351, in choice
+    raise IndexError('Cannot choose from an empty sequence')
+IndexError: Cannot choose from an empty sequence
+
+  2647s mapelites-9 fit=0.357 dev=0.43390461190831786 val=0.46229047418584523 n=1024 rej=68
+  2682s ga-ungated-9 fit=-100.000 dev=None val=None n=1000 rej=0
+  2699s ga-repair-9 fit=0.299 dev=0.42224566351996473 val=0.410343716224117 n=1047 rej=91
+ALL DONE
+    42s nsga-1 fit=0.300 dev=0.4809056008130706 val=0.5999308582101107 n=1022 rej=65
+    62s ga-weakgate-0 fit=0.327 dev=0.4451273952196004 val=0.4631174826792661 n=1045 rej=46
+    96s ga-weakgate-1 fit=0.322 dev=0.4691740117010718 val=0.4964250096265972 n=1048 rej=52
+   130s ga-weakgate-2 fit=0.242 dev=0.3913237279655668 val=0.38853631468214234 n=1033 rej=36
+   160s ga-weakgate-3 fit=0.245 dev=0.36547178920953965 val=0.3907308071688607 n=1063 rej=66
+   186s nsga-4 fit=0.289 dev=0.5063042494650086 val=0.5219825706020347 n=1041 rej=84
+   223s ga-weakgate-4 fit=0.294 dev=0.41095516492131273 val=0.42440002602599736 n=1071 rej=81
+   239s ga-weakgate-5 fit=0.259 dev=0.41393649571355695 val=0.47226229268761855 n=1049 rej=51
+   307s ga-weakgate-6 fit=0.486 dev=0.741238956816182 val=0.686568682965838 n=1026 rej=27
+   321s ga-weakgate-7 fit=0.455 dev=0.2658926551376385 val=0.26595660413031863 n=1035 rej=36
+   371s nsga-8 fit=0.335 dev=0.4261620824189241 val=0.47250085688836124 n=1024 rej=72
+   400s ga-weakgate-8 fit=0.409 dev=0.5164688131797454 val=0.5848437912258202 n=1075 rej=78
+   433s nsga-9 fit=0.303 dev=0.4068340731922035 val=0.44189859925014174 n=1049 rej=93
+   463s ga-weakgate-9 fit=0.569 dev=0.7334729858004465 val=0.7592415573384492 n=1026 rej=27
+ALL DONE
