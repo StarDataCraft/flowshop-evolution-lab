@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: "Evolving Flow-Shop Heuristics under Strict Verification: What Survives Blind Testing"
+message: "If you use this work, please cite it."
+type: software
+authors:
+  - name: StarDataCraft
+date-released: 2026-12-25
+version: 0.1.0

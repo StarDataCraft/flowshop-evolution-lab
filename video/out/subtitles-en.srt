@@ -1,0 +1,119 @@
+1
+00:00:00,250 --> 00:00:03,428
+I let two hundred and fifty thousand algorithms compete.
+
+2
+00:00:03,468 --> 00:00:06,588
+When nobody checked their answers, the winners cheated.
+
+3
+00:00:07,383 --> 00:00:08,580
+Here is the problem.
+
+4
+00:00:08,620 --> 00:00:10,187
+Eight jobs, five machines.
+
+5
+00:00:10,227 --> 00:00:13,279
+Every job visits every machine, in the same order.
+
+6
+00:00:14,083 --> 00:00:16,509
+Change the order, and the finish line moves.
+
+7
+00:00:16,549 --> 00:00:20,656
+With just thirty jobs, there are more orders than anyone could ever check.
+
+8
+00:00:21,449 --> 00:00:23,005
+So I let programs breed.
+
+9
+00:00:23,045 --> 00:00:25,000
+Copy, mutate, combine, repeat.
+
+10
+00:00:25,040 --> 00:00:32,247
+Without a referee, all ten searches found the same trick: schedule nothing, and report a finish time of zero.
+
+11
+00:00:33,049 --> 00:00:35,970
+So every answer is now recomputed from scratch.
+
+12
+00:00:36,010 --> 00:00:38,300
+One in seven programs was thrown out.
+
+13
+00:00:39,083 --> 00:00:40,547
+Then it got interesting.
+
+14
+00:00:40,587 --> 00:00:43,243
+This is the real family line of one winner.
+
+15
+00:00:43,283 --> 00:00:47,192
+Thirty-six changes, starting from a method published by humans.
+
+16
+00:00:47,983 --> 00:00:52,071
+When I took the winners apart, one small rule did most of the work.
+
+17
+00:00:52,111 --> 00:00:56,138
+Often, a job fits in two places, and both finish at the same time.
+
+18
+00:00:56,178 --> 00:00:57,740
+It looks like a coin toss.
+
+19
+00:00:58,516 --> 00:00:59,056
+It isn't.
+
+20
+00:00:59,096 --> 00:01:01,504
+Pick the place that leaves more slack.
+
+21
+00:01:01,544 --> 00:01:02,857
+Nothing improves now.
+
+22
+00:01:02,897 --> 00:01:04,919
+But the next move has more room.
+
+23
+00:01:05,716 --> 00:01:12,033
+On new problems it had never seen, the result beat two published algorithms, using the same computing effort.
+
+24
+00:01:12,816 --> 00:01:16,582
+Against the best human version I could tune, the edge is tiny.
+
+25
+00:01:16,622 --> 00:01:21,124
+It held up on fresh data, but it vanished on the classic public benchmark.
+
+26
+00:01:21,164 --> 00:01:23,763
+And rules like this one were already known.
+
+27
+00:01:24,549 --> 00:01:27,127
+So evolution didn't replace the experts.
+
+28
+00:01:27,167 --> 00:01:30,922
+It found their footsteps, and went one small step further.
+
+29
+00:01:30,962 --> 00:01:34,128
+The solver, the data, and every failure are open.
+
+30
+00:01:34,168 --> 00:01:34,913
+Links below.

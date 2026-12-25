@@ -1,46 +1,38 @@
-# Algorithm Evolution Lab
+# Flow-shop solver, and the lab that evolved it
 
-Evolves scheduling algorithms for the permutation flow shop (minimise makespan), verifies every one, and measures whether improvements generalise. No LLM, API key or network access is needed to run it.
+**Got jobs, machines and a table of times? This finds an order that finishes early.** It also shows how 253,803 machine-made algorithms competed to get there, including every one that cheated.
 
-## Quick start
+![Schedule produced by the solver](solver/example_schedule.svg)
+
+## Use it
 ```
-pip install numpy scipy hypothesis pytest      # Python 3.10+, gcc, make
-make && python3 -m pytest -q tests
-python3 -m ael.cli arena "IG_RS (2007)" "IG_ALL (2017)" tuned evolved
-python3 -m ael.cli evolve --strategy mapelites --seed 1
-python3 -m ael.cli lineage a17794ac5d08 --run discovery2-1
-python3 -m ael.cli query --status "rejected%" --limit 10
-python3 -m ael.cli failures --cause MISREPORT
-cd lab && python3 -m http.server               # interactive page at http://localhost:8000
+pip install ./solver
+flowshop solver/example.csv --seconds 1 --gantt schedule.svg --out schedule.csv
 ```
-`lineage`, `query` and `failures` read `results/lab.sqlite`. Unpack it once with `xz -dk results/lab.sqlite.xz`.
+```
+Order:    Cover > Hinge > Panel > Door > Frame > Housing > Shaft > Bracket
+Finish:   179  (order as listed: 224)
+```
+The table is a CSV with one row per job and one column per machine. Header and name columns are optional. In Python:
+```python
+from flowshop_solver import solve
+result = solve([[3, 2], [1, 4]], seconds=0.5)   # result.order, result.makespan
+```
+It fits when every job visits the machines in the same sequence and all machines process jobs in the same order. It does not handle setup times, due dates or parallel machines.
 
-## Layout
-| Path | Role |
+## What we found
+- **Without a referee, the winners cheat.** All ten unchecked searches settled on scheduling nothing and reporting a finish time of zero.
+- **One small rule did most of the work.** When two positions finish equally early, keep the one with more slack. That recovers 78% of evolution's gain over the 2007 algorithm.
+- **Evolution beat two published algorithms** on 234 hidden instances: 0.60% from the reference schedule, against 0.78% and 0.85%.
+- **Against a well-tuned human design the edge is tiny.** The distilled algorithm in this solver gives schedules 0.020% and 0.015% shorter in two blind tests, and ties on the Taillard benchmark.
+
+Similar tie-breaking rules were already published. This work was produced with an AI system (Claude) and is not peer reviewed.
+
+## Explore
+| I want to | Go to |
 |---|---|
-| `ael/dsl.py` | FlowDSL: typed JSON programs, random generation, type checker, compiler, pretty printer |
-| `ael/operators.py` | Mutation, recombination, failure-driven repair |
-| `ael/verify.py` | Correctness gate, counterexample minimiser, deep audit |
-| `ael/reference.py` | Independent slow Python interpreter and evaluator |
-| `kernel/pfsp.c` | Fast interpreter, native reference IG, evaluator |
-| `ael/evaluate.py`, `ael/kernel.py` | Benchmark runner |
-| `ael/instances.py` | Development, validation, hidden and Taillard workloads |
-| `ael/search.py` | Seven search strategies on one budget |
-| `ael/discover.py` | Main search: racing, fresh seeds, streamed instances, clone removal |
-| `ael/simplify.py` | Ablation and simplification |
-| `ael/store.py` | SQLite archive and genealogy |
-| `ael/sandbox.py` | Process isolation with CPU, memory and wall limits |
-| `experiments/` | One script per experiment; outputs in `results/` |
-| `lab/` | Interactive page and its browser engine |
-| `docs/` | Report, roadmap, Chinese summary |
-
-## How a program works
-A program has an `init` block and a `loop` block. Statements act on the current sequence, a pool of unscheduled jobs, an incumbent and the best record: SORT, INSERT, REMOVE, LSINS, LSSWAP, SHAKE, EVAL, ACCEPT, IF, REPEAT, RESTART. Expressions are typed by context (pool, sequence, tie, state). Candidates are data interpreted by a bounded kernel; no generated source code is executed.
-
-The language deliberately permits wrong programs, for example ones that forget to reinsert jobs or report a stale makespan. The verifier decides correctness, not the grammar.
-
-## Cost model
-Budgets are counted in cells: one max-plus update of one (job, machine) entry, plus interpreter overheads. The default is 300·n²·m cells, about 4 ms for 50 jobs × 10 machines here. Quality results therefore do not depend on machine speed or load. `experiments/calibrate_cost.py` checks cells against time.
-
-## Reproducing
-Run in this order: `calibrate_cost`, `exp_strategies`, `analyze_strategies`, `tune_baseline`, `exp_noise`, `analyze_noise`, `run_discovery`, `freeze`, `hidden_test`, `analyze_hidden`, `challenge`, `exp_pareto`, `confirm`, `mechanism`, `build_lab`, each as `PYTHONPATH=.:experiments python3 experiments/<name>.py`. Allow about 6 hours on 2 cores. `run_discovery` and `freeze` hold the round-2 configuration; round 1 is preserved as `results/*_round1.*`. `freeze.py` and `run_discovery.py` need `results/frozen_round1.json`, which is included. `hidden_test.py` refuses to run while its output exists. Timings vary by machine; seeded quality results should not.
+| Read the paper | [paper/paper.pdf](paper/paper.pdf) |
+| Race the algorithms in a browser | [lab/](lab/) (`cd lab && python3 -m http.server`) |
+| See every experiment and its limits | [docs/REPORT.md](docs/REPORT.md) |
+| Rerun or extend the evolution | [docs/LAB_MANUAL.md](docs/LAB_MANUAL.md) |
+| 阅读中文摘要 | [docs/EXEC_SUMMARY_zh.md](docs/EXEC_SUMMARY_zh.md) |

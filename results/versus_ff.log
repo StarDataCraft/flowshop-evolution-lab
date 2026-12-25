@@ -1,0 +1,18 @@
+dev {'d': 6, 'T': 0.4, 'partial': 0, 'rule': 'FF', 'neutral': 1} -0.0141
+dev {'d': 6, 'T': 0.2, 'partial': 0, 'rule': 'FF', 'neutral': 1} -0.0112
+dev {'d': 6, 'T': 0.7, 'partial': 0, 'rule': 'FF', 'neutral': 1} -0.008
+dev {'d': 8, 'T': 0.7, 'partial': 0, 'rule': 'FF', 'neutral': 1} -0.007
+dev {'d': 8, 'T': 0.4, 'partial': 0, 'rule': 'FF', 'neutral': 1} -0.0052
+evolved   vs evolved-simplified   -0.0003 [-0.0080,+0.0075] 482/554/464 holm=0.77
+evolved   vs minimal              +0.0205 [+0.0081,+0.0336] 434/525/541 holm=0.019
+evolved   vs tuned IG             +0.0007 [-0.0125,+0.0139] 515/512/473 holm=0.38
+evolved   vs IG_RS (2007)         -0.2118 [-0.2325,-0.1916] 948/430/122 holm=8.4e-126
+evolved   vs IG_ALL (2017)        -0.1254 [-0.1423,-0.1087] 831/461/208 holm=6.6e-77
+evolved   vs IG_RS+FF (2014)      -0.1576 [-0.1766,-0.1391] 901/427/172 holm=6.5e-98
+evolved   vs IG_RS+FF (k<n)       -0.1878 [-0.2085,-0.1679] 935/418/147 holm=3.5e-112
+evolved   vs IG_ALL+FF            -0.0905 [-0.1058,-0.0753] 777/454/269 holm=1.9e-54
+evolved   vs tuned IG+FF          -0.0146 [-0.0282,-0.0005] 568/501/431 holm=0.0015
+minimal   vs tuned IG             -0.0197 [-0.0291,-0.0105] 578/521/401 holm=1.6e-06
+minimal   vs IG_ALL (2017)        -0.1458 [-0.1591,-0.1327] 908/470/122 holm=2.2e-121
+minimal   vs IG_RS+FF (2014)      -0.1779 [-0.1950,-0.1617] 934/445/121 holm=5.7e-125
+minimal   vs tuned IG+FF          -0.0349 [-0.0457,-0.0243] 607/505/388 holm=4e-11

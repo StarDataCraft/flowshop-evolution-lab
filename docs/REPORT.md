@@ -1,7 +1,7 @@
 # Research report: can algorithms be evolved into general improvements?
 
 ## Answer
-Partly. Evolution produced a scheduling algorithm that beats two published iterated-greedy algorithms on hidden data at a small, equal compute budget. It did not convincingly beat a carefully tuned version of the same human design. About 78% of its gain over the 2007 algorithm comes from one transferable rule, which belongs to a known family of ideas.
+Partly. (See the follow-up section for the later distilled algorithm.) Evolution produced a scheduling algorithm that beats two published iterated-greedy algorithms on hidden data at a small, equal compute budget. It did not convincingly beat a carefully tuned version of the same human design. About 78% of its gain over the 2007 algorithm comes from one transferable rule, which belongs to a known family of ideas.
 
 ## Problem and choice of domain
 | Domain considered | Baselines | Exact check | Structural room | Decision |
@@ -115,9 +115,24 @@ Against the tuned IG the lead shrank from 0.030 (development) and 0.034 (validat
 ## Was the rule discovered?
 "Slack rule" means accepting equal-makespan insertion moves and breaking ties towards most slack. SLACK and neutral moves were building blocks I put in the language, and the combination was also in the human tuning grid. About 0.8% of random programs contain it. It appears in 10 of 78 champions from evolutionary runs not seeded with it, so evolution enriched it about 15-fold but usually missed it. Tie-breaking rules for insertion heuristics are an established topic (Fernandez-Viagas & Framinan 2014; Benavides & Vera 2022). No novelty is claimed.
 
+## Follow-up: the 2014 rule as an opponent, and a distilled algorithm
+The idle-time rule of Fernandez-Viagas & Framinan (FF) was implemented in both interpreters. It was tested with published parameters and tuned over 120 configurations covering several readings of the paper. A **distilled** algorithm was written by hand from the ablation results: remove 2 jobs, one strict insertion pass on the partial sequence, reinsert, local search with the slack rule, keep if not worse. It is `minimal` in `experiments/versus_ff.py` and ships in `solver/`.
+
+Relative makespan difference in percent, budget 300·n²·m, negative is better:
+
+| Comparison | Test 1 (1,500 new) | Test 2 (2,400 new) |
+|---|---|---|
+| Distilled vs tuned IG | −0.020 [−0.029, −0.011] | −0.015 [−0.024, −0.006] |
+| Distilled vs tuned IG + FF | −0.035 [−0.046, −0.024] | −0.024 [−0.034, −0.014] |
+| Distilled vs IG_ALL | −0.146 [−0.159, −0.133] | −0.149 [−0.161, −0.137] |
+| Evolved champion vs IG_RS + FF | −0.158 [−0.177, −0.139] | not run |
+| Evolved champion vs tuned IG | +0.001 [−0.013, +0.014] | not run |
+
+At one third and 3.3 times the budget, the interval against the tuned IG includes zero. On Taillard the distilled and tuned algorithms tie (0.907% and 0.901%). The advantage over the tuned design is replicated but very small, and hand distillation, not evolution alone, produced it.
+
 ## Limits and unmet points
-1. The 2014 and 2022 published tie-breaking variants were not reimplemented. The strongest published competitors are therefore missing.
-2. No statistically convincing win over a tuned human design.
+1. The 2022 published tie-breaking rules were not reimplemented. FF was coded from the paper's formulas, not the authors' code.
+2. The evolved champion itself only ties the tuned human design.
 3. The memory trade-off was measured but is uninformative.
 4. Compute budgets are small (milliseconds). Conclusions do not extend to long runs.
 5. Multiplicity: Experiment 1b, the confirmation test and mechanism transfer were designed after seeing earlier results.

@@ -1,0 +1,9 @@
+job,Cut,Drill,Weld,Paint,Pack
+Bracket,12,5,20,8,3
+Frame,30,14,35,18,6
+Panel,8,22,6,25,4
+Housing,25,18,28,12,9
+Shaft,16,30,0,6,3
+Cover,6,9,12,30,5
+Hinge,4,12,8,10,2
+Door,22,10,26,24,8

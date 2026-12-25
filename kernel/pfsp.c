@@ -8,7 +8,7 @@
 #include <time.h>
 #define MAXS 48
 enum {S_SORT=1,S_INSERT,S_REMOVE,S_LSINS,S_LSSWAP,S_SHAKE,S_EVAL,S_ACCEPT,S_IF,S_REPEAT,S_RESTART};
-enum {F_TOT=1,F_SD,F_SLOPE,F_FIRST,F_LAST,F_MAXP,F_POSQ,F_SAVE,F_POSF=10,F_GAPIN,F_SLACK,F_FSUM,
+enum {F_TOT=1,F_SD,F_SLOPE,F_FIRST,F_LAST,F_MAXP,F_POSQ,F_SAVE,F_POSF=10,F_GAPIN,F_SLACK,F_FSUM,F_FF,F_FFK,
       F_DELTA=20,F_GAPB,F_PROG,F_STAG,F_NN,F_MM,F_RND=30,F_LNR,
       O_ADD=40,O_SUB,O_MUL,O_DIV,O_MIN,O_MAX,O_NEG,O_ABS,O_GT,CONST=100};
 typedef int32_t I;
@@ -70,16 +70,21 @@ static int best_insert(St*S,int job,const int*tie,double w,I*Cout){
   charge(S,(int64_t)m*(3*nc+1));
   int bp=-1;
   if(tie[0]==0){for(int k=0;k<=nc;k++)if(S->C[k]==bestC){bp=k;break;}}
-  else{int need=uses(tie,F_GAPIN)||uses(tie,F_SLACK)||uses(tie,F_FSUM),nn=nodes(tie);double bv=0;
+  else{int ff=uses(tie,F_FF)||uses(tie,F_FFK);int need=uses(tie,F_GAPIN)||uses(tie,F_SLACK)||uses(tie,F_FSUM),nn=nodes(tie);double bv=0;
     memcpy(S->x+1,S->jf+(size_t)job*8,8*sizeof(double));int64_t cnt=0;
     for(int k=0;k<=nc;k++){if(w<=0&&S->C[k]!=bestC)continue;cnt++;
       S->x[F_POSF]=nc?(double)k/nc:0;
       if(need){const I*a=S->e+(size_t)k*W+1,*b=S->q+(size_t)k*W,*f=S->f+(size_t)k*W;int64_t g=0,sl=0,fs=0;
         for(int i=0;i<m;i++){g+=f[i]-pj[i]-a[i];sl+=S->C[k]-(f[i]+b[i]);fs+=f[i];}
         S->x[F_GAPIN]=g/S->avgp;S->x[F_SLACK]=sl/S->avgp;S->x[F_FSUM]=fs/S->avgp;}
+      if(ff){ /* idle-time estimate of Fernandez-Viagas & Framinan (2014); FFK = switched off for the n-th job */
+        const I*a=S->e+(size_t)k*W+1,*f=S->f+(size_t)k*W;int64_t it=0;
+        if(k==nc){for(int i=0;i<m;i++)it+=f[i]-a[i]-pj[i];}
+        else{const I*e1=a+W,*pl=S->p+(size_t)S->cur[k]*m;int64_t fp=0;for(int i=0;i<m;i++){it+=f[i]-e1[i]+pl[i]-pj[i]+(i&&fp>f[i]?fp-f[i]:0);fp=(fp>f[i]?fp:f[i])+pl[i];}}
+        S->x[F_FF]=it/S->avgp;S->x[F_FFK]=nc+1==S->n?0:it/S->avgp;}
       double v=ev(S,tie);if(w>0)v=S->C[k]/S->avgp+w*v;
       if(bp<0||v<bv){bv=v;bp=k;}}
-    charge(S,cnt*(4*nn+(need?2*m:0)));}
+    charge(S,cnt*(4*nn+(need?2*m:0)+(ff?2*m:0)));}
   *Cout=S->C[bp];return bp;}
 static void ins(int*a,int*n,int k,int j){memmove(a+k+1,a+k,(*n-k)*sizeof(int));a[k]=j;(*n)++;}
 static int del(int*a,int*n,int k){int j=a[k];memmove(a+k,a+k+1,(*n-k-1)*sizeof(int));(*n)--;return j;}

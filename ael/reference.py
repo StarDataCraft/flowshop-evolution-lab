@@ -78,10 +78,17 @@ class Ref:
             if need:
                 a=s.heads(s.cur[:k]); f=s.heads(s.cur[:k]+[job]); b=s.tails(s.cur[k:])
                 x["GAPIN"]=sum(f[i]-s.p[job][i]-a[i] for i in range(s.m))/s.av; x["SLACK"]=sum(C[k]-f[i]-b[i] for i in range(s.m))/s.av; x["FSUM"]=sum(f)/s.av
+            if s.has(tie,("FF","FFK")):
+                a=s.heads(s.cur[:k]); f=s.heads(s.cur[:k]+[job]); t=s.p[job]
+                if k==nc: it=sum(f[i]-a[i]-t[i] for i in range(s.m))
+                else:
+                    e=s.heads(s.cur[:k+1]); pl=s.p[s.cur[k]]; g=s.heads(s.cur[:k]+[job,s.cur[k]])
+                    it=sum(f[i]-e[i]+pl[i]-t[i]+(max(g[i-1]-f[i],0) if i else 0) for i in range(s.m))
+                x["FF"]=it/s.av; x["FFK"]=0.0 if nc+1==s.n else it/s.av
             v=s.ev(tie,x)
             if w>0: v=C[k]/s.av+w*v
             if bp is None or v<bv: bp,bv=k,v
-        s.ch(cnt*(4*s.nodes(tie)+(2*s.m if need else 0))); return bp,C[bp]
+        s.ch(cnt*(4*s.nodes(tie)+(2*s.m if need else 0)+(2*s.m if s.has(tie,("FF","FFK")) else 0))); return bp,C[bp]
     def sx(s):
         pr=s.cells/s.B; return dict(DELTA=(s.val-s.incval)/s.av,GAPB=(s.incval-s.bestval)/s.av,PROG=min(1.0,pr),STAG=s.stag/s.n,NN=s.n/50.0,MM=s.m/10.0)
     def order(s,e):

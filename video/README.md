@@ -1,0 +1,1 @@
+`render.py` draws the film from the lab's result files and `finish.py` adds sound, subtitles and the thumbnail. Narration is synthetic (Kokoro, voice af_heart); put one WAV per entry of `lines.json` in `work/`.

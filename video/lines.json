@@ -1,0 +1,57 @@
+[
+ [
+  "hook",
+  "I let two hundred and fifty thousand algorithms compete. When nobody checked their answers, the winners cheated.",
+  "我让二十五万个算法互相竞争。没人检查答案时，赢家全在作弊。"
+ ],
+ [
+  "problem",
+  "Here is the problem. Eight jobs, five machines. Every job visits every machine, in the same order.",
+  "问题是这样的：八个工件，五台机器，每个工件依次经过每台机器。"
+ ],
+ [
+  "problem2",
+  "Change the order, and the finish line moves. With just thirty jobs, there are more orders than anyone could ever check.",
+  "换一下顺序，完工时间就变了。只要三十个工件，可能的顺序就多到永远查不完。"
+ ],
+ [
+  "cheat",
+  "So I let programs breed. Copy, mutate, combine, repeat. Without a referee, all ten searches found the same trick: schedule nothing, and report a finish time of zero.",
+  "于是我让程序自己繁殖：复制、变异、组合、重复。没有裁判时，十次搜索全都学会了同一招：什么都不安排，然后宣称完工时间为零。"
+ ],
+ [
+  "gate",
+  "So every answer is now recomputed from scratch. One in seven programs was thrown out.",
+  "所以现在每个答案都会被重新计算。七个程序里就有一个被淘汰。"
+ ],
+ [
+  "evolve",
+  "Then it got interesting. This is the real family line of one winner. Thirty-six changes, starting from a method published by humans.",
+  "接下来才有意思。这是一个优胜者的真实族谱：从人类已发表的方法出发，经过三十六次改动。"
+ ],
+ [
+  "rule",
+  "When I took the winners apart, one small rule did most of the work. Often, a job fits in two places, and both finish at the same time. It looks like a coin toss.",
+  "拆开优胜者后我发现，大部分功劳来自一条小规则。一个工件常常有两个位置可放，完工时间完全相同，看起来随便选都行。"
+ ],
+ [
+  "rule2",
+  "It isn't. Pick the place that leaves more slack. Nothing improves now. But the next move has more room.",
+  "其实不然。要选留下更多余量的位置。眼下没有任何改善，但下一步有了更大的空间。"
+ ],
+ [
+  "result",
+  "On new problems it had never seen, the result beat two published algorithms, using the same computing effort.",
+  "在从未见过的新问题上，用同样的计算量，它胜过了两个已发表的算法。"
+ ],
+ [
+  "honest",
+  "Against the best human version I could tune, the edge is tiny. It held up on fresh data, but it vanished on the classic public benchmark. And rules like this one were already known.",
+  "但面对我调到最好的人工版本，优势非常小。它在新数据上得到复现，在经典公开基准上却消失了。而且这类规则早已有人提出过。"
+ ],
+ [
+  "end",
+  "So evolution didn't replace the experts. It found their footsteps, and went one small step further. The solver, the data, and every failure are open. Links below.",
+  "所以，进化没有取代专家。它找到了前人的足迹，又往前走了一小步。求解器、数据和每一次失败全部公开，链接在下方。"
+ ]
+]

@@ -1,5 +1,5 @@
 # Research roadmap
-1. **Stronger opponents.** Reimplement the 2014 and 2022 tie-breaking rules and rerun the confirmation test.
+1. **Stronger opponents.** Add the 2022 tie-breaking rules; the 2014 rule has been tested.
 2. **Isolate inheritance.** Repeat evolved versus random proposals under streamed instances with about 30 seeds; 8 seeds could not resolve a 0.015-point effect.
 3. **Allocate measurement better.** Replace fixed racing thresholds with sequential tests that control error across the whole run.
 4. **Richer building blocks.** Let programs define features from head and tail matrices rather than choosing from my list. This is the fair test of discovery.

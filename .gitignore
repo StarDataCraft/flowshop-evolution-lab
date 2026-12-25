@@ -2,3 +2,11 @@ __pycache__/
 .hypothesis/
 .pytest_cache/
 kernel/*.so
+
+build/
+*.egg-info/
+*.so
+video/work/
+video/out/*.mp4
+results/lab.sqlite
+results/*.bak

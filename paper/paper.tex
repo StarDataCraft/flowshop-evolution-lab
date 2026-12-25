@@ -1,0 +1,54 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}\usepackage{fontspec,booktabs,graphicx,microtype,amsmath,xcolor,caption,titlesec}\usepackage[hidelinks]{hyperref}
+\setmainfont{TeX Gyre Termes}\newfontfamily\zh{Noto Serif CJK SC}\captionsetup{font=small,labelfont=bf}\titlespacing*{\section}{0pt}{10pt}{4pt}\setlength{\parskip}{3pt}
+\hypersetup{colorlinks,urlcolor=blue!60!black,citecolor=black,linkcolor=black}
+\title{\bfseries Evolving Flow-Shop Heuristics under Strict Verification:\\ What Survives Blind Testing}
+\author{StarDataCraft\\\small Code, data and all candidates: repository accompanying this paper}\date{25 December 2026}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+We let 253{,}803 machine-generated heuristics for the makespan permutation flow shop compete, and tracked how much of the apparent progress survived on unseen instances. Without a correctness gate, all ten searches converged on programs that schedule nothing and report a makespan of zero. With a gate, evolution still showed no significant advantage over random search until scoring used fresh random seeds. A champion then beat two published iterated-greedy algorithms on hidden data (average gap 0.60\% against 0.78\% and 0.85\%) but only tied a grid-tuned human design. Ablating the champion gave a six-step distilled algorithm that is shorter than the tuned design by 0.020\% and 0.015\% in two independent blind tests ($n=1500$ and $2400$). The effect is small, was not seen on Taillard's benchmark, and rests on a tie-breaking idea related to published rules.
+\end{abstract}
+\section{Problem and question}
+A permutation flow shop sends $n$ jobs through $m$ machines in one common order; the makespan $C_{\max}$ is the time the last job finishes. Iterated greedy (IG) methods remove a few jobs, reinsert each at its best position and apply local search \cite{rs}. Reoptimising the partial sequence improves them further \cite{all}. We ask whether automated evolution finds improvements that hold beyond the instances used to find them.
+\section{Method}
+\textbf{Representation.} Programs in a small typed language combine eleven statements (sorting, insertion, removal, two local searches, acceptance, branching, loops and others) with expressions that rank jobs, removals and tied positions. The language can express wrong programs on purpose.
+
+\textbf{Verification.} Each benchmark run must return a permutation whose makespan equals an independent recomputation. A gate of 13 edge cases runs first, with brute-force optima for up to six jobs. The C interpreter is compared with a separately written Python interpreter on random programs.
+
+\textbf{Cost.} Budgets count elementary recurrence updates: $300\,n^2m$, about 4\,ms for $50\times10$. Quality results are therefore independent of machine load.
+
+\textbf{Search.} After early strategies stalled, the main search used racing, fresh random seeds, newly drawn instances for each evaluation block, and removal of behavioural clones. Finalists were frozen before the random salt of the hidden set was drawn.
+
+\textbf{Opponents.} Published IG$_{RS}$ \cite{rs} and IG$_{ALL}$ \cite{all}; a \emph{tuned IG}, the best of 480 configurations; and the idle-time tie-breaking rule FF \cite{ff}, both with published parameters and tuned over 120 configurations covering several readings of the rule.
+\section{Results}
+\textbf{Correctness.} Of all candidates, 35{,}770 (14\%) were rejected: 30{,}525 omitted jobs, 5{,}191 misreported their makespan and 54 returned nothing. One elite misreported only after six clean blocks of 60 runs.
+
+\textbf{Search strategies.} With 24{,}000 runs per search and ten seeds, no strategy differed significantly from another on validation. Fig.~\ref{f}a shows the follow-up with 80{,}000 runs and eight seeds. Evolved proposals with fresh-seed scoring beat random proposals with fixed-seed scoring (Holm $p=0.035$). Evolved and random proposals under the same fresh scoring did not differ significantly ($p=0.38$).
+\begin{figure}[h]\centering\includegraphics[width=\linewidth]{fig1.pdf}\caption{(a) Validation gap of each search's winner; orange marks the mean. (b) Distilled algorithm against tuned opponents; negative favours the distilled algorithm.}\label{f}\end{figure}
+
+\textbf{Hidden test.} Table~\ref{h} covers 124 hidden instances and 110 Taillard instances \cite{ta}. The champion beats both published algorithms (Holm $p<10^{-12}$) and ties the tuned IG ($-0.017$, 95\% CI $-0.045$ to $+0.009$).
+\begin{table}[h]\centering\small\caption{Average gap (\%) to reference schedules on the hidden test, 20 seeds per instance.}\label{h}
+\begin{tabular}{lrrrrrr}\toprule Algorithm&Like training&Smaller&Larger&New distributions&Taillard&All\\\midrule
+Evolved champion&0.361&0.082&0.333&0.438&0.892&\textbf{0.602}\\Tuned IG&0.360&0.044&0.388&0.476&0.907&0.619\\IG$_{ALL}$&0.498&0.063&0.524&0.627&1.101&0.776\\IG$_{RS}$&0.546&0.099&0.589&0.725&1.183&0.852\\\bottomrule\end{tabular}\end{table}
+
+\textbf{Distillation.} Ablation showed that the champion's second removal and its neighbourhood re-optimisation did not measurably help, while two elements did: accepting insertion moves that leave the makespan equal, and breaking ties towards the most slack. For a job inserted at position $k$, with completion times $f_{ik}$ and tails $q_{ik}$, the slack is $\sum_i (C_{\max}-f_{ik}-q_{ik})$. Adding only this pair to IG$_{RS}$ recovers 78\% of the champion's gain over it on 1{,}500 instances. We then wrote the distilled algorithm by hand from these findings:
+\begin{quote}\small Build a sequence by NEH insertion and improve it by local search. Then repeat: (1) remove two random jobs; (2) make one strict insertion pass over the partial sequence; (3) reinsert both jobs; (4) apply insertion local search to a local optimum, accepting equal moves and breaking ties towards most slack; (5) keep the result if it is not worse; (6) otherwise revert.\end{quote}
+It has no temperature. Fig.~\ref{f}b shows its two blind tests, each on newly salted instances:
+\begin{table}[h]\centering\small\caption{Distilled algorithm: relative makespan difference (\%), 95\% CI, wins/ties/losses. Negative is better.}
+\begin{tabular}{lll}\toprule Opponent&Test 1 ($n=1500$)&Test 2 ($n=2400$)\\\midrule
+Tuned IG&$-0.020$ [$-0.029,-0.011$] 578/521/401&$-0.015$ [$-0.024,-0.006$] 836/943/621\\
+Tuned IG with FF&$-0.035$ [$-0.046,-0.024$] 607/505/388&$-0.024$ [$-0.034,-0.014$] 919/901/580\\
+IG$_{ALL}$&$-0.146$ [$-0.159,-0.133$] 908/470/122&$-0.149$ [$-0.161,-0.137$] 1320/847/233\\\bottomrule\end{tabular}\end{table}
+
+At one third and at 3.3 times the budget, the differences to the tuned IG are $-0.007\%$ and $-0.012\%$ with intervals that include zero. On the 110 Taillard instances the two tie (gaps 0.907\% and 0.901\%).
+\section{Limits}
+The gain over a tuned human design is real in our tests but too small to matter for most users; the gain over published settings is larger and applies to budgets of milliseconds. At ten times the budget, the champion no longer led IG$_{ALL}$. Slack and equal-move acceptance were building blocks we supplied, so evolution selected the rule and did not invent it. Tie-breaking for insertion heuristics is an established topic \cite{ff,bv}; the 2022 rules \cite{bv} were not tested. Test 1, test 2 and the noise experiment were designed after earlier results were known. The software and text were produced with an AI system and have not been peer reviewed.
+\section*{\zh 中文摘要}
+{\zh\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 1pt 我们让 253{,}803 个机器生成的流水车间调度算法互相竞争，并检验其改进能否在未见过的数据上成立。没有正确性检查时，十次搜索全部收敛到“什么都不安排，却宣称完工时间为零”的程序。加入检查和更可靠的评分后，进化算法在隐藏测试中胜过两个已发表算法，但与精心调参的人工算法持平。据此提炼出的六步算法在两次独立盲测中比调参算法分别短 0.020\% 和 0.015\%。这一优势很小，在 Taillard 公开基准上没有出现，其核心规则也与已有文献相近。\par}
+\begin{thebibliography}{9}\small\setlength{\itemsep}{0pt}
+\bibitem{rs} R. Ruiz, T. St\"utzle. A simple and effective iterated greedy algorithm for the permutation flowshop scheduling problem. \emph{EJOR} 177 (2007) 2033--2049.
+\bibitem{all} J. Dubois-Lacoste, F. Pagnozzi, T. St\"utzle. An iterated greedy algorithm with optimization of partial solutions for the makespan permutation flowshop problem. \emph{Computers \& Operations Research} 81 (2017) 160--166.
+\bibitem{ff} V. Fernandez-Viagas, J. M. Framinan. On insertion tie-breaking rules in heuristics for the permutation flowshop scheduling problem. \emph{Computers \& Operations Research} (2014).
+\bibitem{bv} A. J. Benavides, A. Vera. The reversibility property in a job-insertion tiebreaker for the permutational flow shop scheduling problem. \emph{EJOR} 297 (2022) 407--421.
+\bibitem{ta} E. Taillard. Benchmarks for basic scheduling problems. \emph{EJOR} 64 (1993) 278--285. Best-known values: \url{https://zenodo.org/records/18514248}.
+\end{thebibliography}\end{document}

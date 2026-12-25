@@ -61,3 +61,13 @@ def test_type_errors():
 def test_mutating_tiny_programs_never_crashes():  # regression: double delete emptied a one-statement program
     r=random.Random(0); p={"init":[["INSERT",0,0,None]],"loop":[]}
     for _ in range(3000): O.mutate(r,p); O.crossover(r,p,p)
+
+@settings(max_examples=150,deadline=None)
+@given(st.integers(1,9),st.integers(1,6),st.integers(0,2**20),st.sampled_from(["FF","FFK"]),st.integers(0,1),st.booleans())
+def test_literature_tie_rule_differential(n,m,s,rule,neu,part):
+    from ael.baselines import ig
+    p=ig(2,.7,part,[rule])
+    for q in dsl.stmts(p):
+        if q[0]=="LSINS": q[3]=neu
+    x=inst(n,m,s); B=40*n*n*m+100; a=kernel.run(p,x,s,cells=B); b,v,c=R.Ref(p,x["p"],s,B).run()
+    assert (a["cells"],a["reported"],a["perm"].tolist())==(c,v,b)

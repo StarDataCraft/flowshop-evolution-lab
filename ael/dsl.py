@@ -10,7 +10,7 @@ from __future__ import annotations
 import copy, hashlib, json, random
 
 FEATS = {"TOT":1,"SD":2,"SLOPE":3,"FIRST":4,"LAST":5,"MAXP":6,"POSQ":7,"SAVE":8,"POSF":10,"GAPIN":11,
-         "SLACK":12,"FSUM":13,"DELTA":20,"GAPB":21,"PROG":22,"STAG":23,"NN":24,"MM":25,"RND":30,"LNR":31}
+         "SLACK":12,"FSUM":13,"FF":14,"FFK":15,"DELTA":20,"GAPB":21,"PROG":22,"STAG":23,"NN":24,"MM":25,"RND":30,"LNR":31}
 OPS = {"+":(40,2),"-":(41,2),"*":(42,2),"/":(43,2),"min":(44,2),"max":(45,2),"neg":(46,1),"abs":(47,1),"gt":(48,2)}
 CTX = {  # expression type -> admissible terminals
  "pool":["TOT","SD","SLOPE","FIRST","LAST","MAXP","RND"],
@@ -86,7 +86,8 @@ def check_expr(e, ctx):
     elif e[0] in OPS:
         if len(e)-1 != OPS[e[0]][1]: raise TypeError_("arity")
         for a in e[1:]: check_expr(a, ctx)
-    elif e[0] not in CTX[ctx]: raise TypeError_(f"{e[0]} not allowed in {ctx}")
+    elif e[0] not in CTX[ctx] and not (ctx=="tie" and e[0] in ("FF","FFK")):  # literature rule: usable, never sampled by the search
+         raise TypeError_(f"{e[0]} not allowed in {ctx}")
 def typecheck(prog):
     n = 0
     for b,d in walk_blocks(prog):
