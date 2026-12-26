@@ -1,11 +1,11 @@
-"""The lab page's Chinese and Japanese texts cover the same strings and keep every number slot."""
+"""The lab page's Chinese, Japanese and German texts cover the same strings and keep every number slot."""
 import json,re,pathlib
 LAB=pathlib.Path(__file__).parents[1]/"lab"
 def load():
     s=(LAB/"i18n.js").read_text(encoding="utf-8"); s=s[s.index("LAB_I18N=")+9:].rstrip().rstrip(";")
-    return json.loads(re.sub(r"(?m)^(\{?)\n?(zh|ja):",r'\1"\2":',s))
+    return json.loads(re.sub(r"(?m)^(\{?)\n?(zh|ja|de):",r'\1"\2":',s))
 def test_same_strings_and_slots():
-    d=load(); assert set(d["zh"])==set(d["ja"])
+    d=load(); assert set(d["zh"])==set(d["ja"])==set(d["de"])
     slots=lambda x:sorted(re.findall(r"\{\w+\}",x))
     for t in d.values():
         for k,v in t.items(): assert v.strip() and slots(k)==slots(v),k
