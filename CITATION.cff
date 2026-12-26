@@ -6,3 +6,5 @@ authors:
   - name: StarDataCraft
 date-released: 2026-12-25
 version: 0.1.0
+license: MIT
+repository-code: "https://github.com/StarDataCraft/flowshop-evolution-lab"

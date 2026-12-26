@@ -6,6 +6,8 @@
 
 ## Use it
 ```
+git clone https://github.com/StarDataCraft/flowshop-evolution-lab
+cd flowshop-evolution-lab
 pip install ./solver
 flowshop solver/example.csv --seconds 1 --gantt schedule.svg --out schedule.csv
 ```
@@ -36,3 +38,6 @@ Similar tie-breaking rules were already published. This work was produced with a
 | See every experiment and its limits | [docs/REPORT.md](docs/REPORT.md) |
 | Rerun or extend the evolution | [docs/LAB_MANUAL.md](docs/LAB_MANUAL.md) |
 | 阅读中文摘要 | [docs/EXEC_SUMMARY_zh.md](docs/EXEC_SUMMARY_zh.md) |
+
+## License
+MIT, see [LICENSE](LICENSE). Taillard's instance seeds and the best-known values in `data/taillard.json` come from the sources named in that file.

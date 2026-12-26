@@ -9,7 +9,7 @@ What held up, and what didn't:
 • Against the best human version I could tune: schedules 0.015% shorter on 2,400 fresh problems, and no difference on the classic Taillard benchmark
 • The rule is not a new idea; similar tie-breaking rules were already published
 
-Free solver, paper, data and every failed program: [GITHUB LINK]
+Free solver, paper, data and every failed program: https://github.com/StarDataCraft/flowshop-evolution-lab
 
 Made with AI: the research code, script and visuals were produced with Claude, and the narration is a synthetic voice. Not peer reviewed.
 

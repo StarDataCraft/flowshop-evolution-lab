@@ -7,6 +7,9 @@ version = "0.1.0"
 description = "Fast permutation flow-shop scheduling: a job-by-machine table in, a verified schedule out"
 readme = "README.md"
 requires-python = ">=3.8"
+license = {text = "MIT"}
+[project.urls]
+Homepage = "https://github.com/StarDataCraft/flowshop-evolution-lab"
 [project.scripts]
 flowshop = "flowshop_solver.cli:main"
 [tool.setuptools.packages.find]

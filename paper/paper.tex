@@ -3,7 +3,7 @@
 \setmainfont{TeX Gyre Termes}\newfontfamily\zh{Noto Serif CJK SC}\captionsetup{font=small,labelfont=bf}\titlespacing*{\section}{0pt}{10pt}{4pt}\setlength{\parskip}{3pt}
 \hypersetup{colorlinks,urlcolor=blue!60!black,citecolor=black,linkcolor=black}
 \title{\bfseries Evolving Flow-Shop Heuristics under Strict Verification:\\ What Survives Blind Testing}
-\author{StarDataCraft\\\small Code, data and all candidates: repository accompanying this paper}\date{25 December 2026}
+\author{StarDataCraft\\\small Code, data and all candidates: \url{https://github.com/StarDataCraft/flowshop-evolution-lab}}\date{25 December 2026}
 \begin{document}\maketitle
 \begin{abstract}\noindent
 We let 253{,}803 machine-generated heuristics for the makespan permutation flow shop compete, and tracked how much of the apparent progress survived on unseen instances. Without a correctness gate, all ten searches converged on programs that schedule nothing and report a makespan of zero. With a gate, evolution still showed no significant advantage over random search until scoring used fresh random seeds. A champion then beat two published iterated-greedy algorithms on hidden data (average gap 0.60\% against 0.78\% and 0.85\%) but only tied a grid-tuned human design. Ablating the champion gave a six-step distilled algorithm that is shorter than the tuned design by 0.020\% and 0.015\% in two independent blind tests ($n=1500$ and $2400$). The effect is small, was not seen on Taillard's benchmark, and rests on a tie-breaking idea related to published rules.
