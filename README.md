@@ -34,7 +34,7 @@ Similar tie-breaking rules were already published. This work was produced with a
 | I want to | Go to |
 |---|---|
 | Read the paper | [paper/paper.pdf](paper/paper.pdf) |
-| Race the algorithms in a browser | [lab/](lab/) (`cd lab && python3 -m http.server`) |
+| Race the algorithms in a browser | [Live lab](https://stardatacraft.github.io/flowshop-evolution-lab/lab/) in [English](https://stardatacraft.github.io/flowshop-evolution-lab/lab/?lang=en), [中文](https://stardatacraft.github.io/flowshop-evolution-lab/lab/?lang=zh) or [日本語](https://stardatacraft.github.io/flowshop-evolution-lab/lab/?lang=ja), or locally: `cd lab && python3 -m http.server` |
 | See every experiment and its limits | [docs/REPORT.md](docs/REPORT.md) |
 | Rerun or extend the evolution | [docs/LAB_MANUAL.md](docs/LAB_MANUAL.md) |
 | 阅读中文摘要 | [docs/EXEC_SUMMARY_zh.md](docs/EXEC_SUMMARY_zh.md) |
